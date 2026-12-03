@@ -169,7 +169,8 @@ def preparar_correo(estado):
     return {"correo": datos, "sensible_propuesta": True, "herramientas": ["redactar_correo"],
             "respuesta": (f"Preparé la acción redactar_correo para {datos['destinatario']} con asunto «{datos['asunto']}». "
                           "Es una acción sensible: no se ejecuta hasta que una persona la apruebe."),
-            "pasos": [paso("propuesta_sensible", "redactar_correo", datos), paso("pendiente_aprobacion", "redactar_correo", "no ejecutada")]}
+            "pasos": [paso("propuesta_sensible", "redactar_correo", f"para {datos['destinatario']}, asunto «{datos['asunto']}»"),
+                      paso("pendiente_aprobacion", "redactar_correo", "no ejecutada")]}
 
 
 def aprobacion(estado):

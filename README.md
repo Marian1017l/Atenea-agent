@@ -74,6 +74,7 @@ El detalle, con intervalos de confianza y la separación entre pruebas de desarr
 ## Estructura
 
 ```
+app.py                   app de demostración (Gradio)
 atenea/                  el sistema, un archivo por capa
 ├── configuracion.py     valores y de qué módulo viene cada uno
 ├── documentos.py        los 12 documentos del Instituto
@@ -98,12 +99,17 @@ Requiere Python 3.11 o superior. La primera vez descarga los modelos (unos 3 GB)
 ```bash
 pip install -r requirements.txt
 
+# App de demostración: chat, pasos del grafo y botones para aprobar o rechazar
+python app.py                      # abre http://127.0.0.1:7860
+
 # Pruebas unitarias (sin modelo, segundos)
 python -m pytest pruebas -q
 
-# Demostración y evaluación
+# Cuadernos de demostración y evaluación
 jupyter notebook notebooks/
 ```
+
+La app y los cuadernos usan exactamente el mismo grafo; solo cambia cómo se muestra.
 
 Desde Python:
 

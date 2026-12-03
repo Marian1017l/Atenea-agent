@@ -9,5 +9,6 @@ langchain-core==1.8.5
 pydantic==2.11.9
 numpy==2.3.3
 pandas==2.3.2
+gradio==5.49.1
 jupyter
 pytest>=8
