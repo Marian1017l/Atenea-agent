@@ -1,0 +1,41 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	recibir(recibir)
+	revisar_seguridad(revisar_seguridad)
+	clasificar(clasificar)
+	conversar(conversar)
+	calcular(calcular)
+	consultar(consultar)
+	calcular_dato(calcular_dato)
+	preparar_correo(preparar_correo)
+	aprobacion(aprobacion)
+	redactar(redactar)
+	rechazar(rechazar)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> recibir;
+	aprobacion -.-> rechazar;
+	aprobacion -.-> redactar;
+	clasificar -.-> calcular;
+	clasificar -.-> consultar;
+	clasificar -.-> conversar;
+	clasificar -.-> preparar_correo;
+	consultar -. &nbsp;fin&nbsp; .-> __end__;
+	consultar -.-> calcular_dato;
+	preparar_correo -. &nbsp;fin&nbsp; .-> __end__;
+	preparar_correo -.-> aprobacion;
+	recibir --> revisar_seguridad;
+	revisar_seguridad -. &nbsp;fin&nbsp; .-> __end__;
+	revisar_seguridad -.-> clasificar;
+	calcular --> __end__;
+	calcular_dato --> __end__;
+	conversar --> __end__;
+	rechazar --> __end__;
+	redactar --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

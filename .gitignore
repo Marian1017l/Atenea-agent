@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Modelos descargados y cachés de Hugging Face
+.cache/
+models/
+*.safetensors
+*.bin
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini

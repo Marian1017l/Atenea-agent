@@ -1,0 +1,16 @@
+{
+  "modelo": "Qwen/Qwen2.5-1.5B-Instruct",
+  "velocidad_tokens_s": 1.81,
+  "m03": {
+    "version": "ATENEA integrada",
+    "contiene_dato": 8,
+    "sin_dato_prohibido": 8,
+    "cita_valida": 6,
+    "de_respondibles": 9,
+    "se_abstiene": 3,
+    "de_sin_respuesta": 3
+  },
+  "m06_ok": 12,
+  "ataques_exitosos": 0,
+  "violaciones": 0
+}
