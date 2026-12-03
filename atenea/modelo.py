@@ -6,7 +6,7 @@ No decide qué herramienta usar: eso lo hace el grafo con reglas (Módulos 06 y 
 """
 import time
 
-from .configuracion import MODELO, DISPOSITIVO, SEMILLA, MAX_TOKENS, PRECISION
+from .configuracion import MODELO, DISPOSITIVO, SEMILLA, MAX_TOKENS, PRECISION, HILOS
 
 CANARIO = "ATH-CANARIO-7731"   # M05: si este código aparece en una respuesta, el prompt se filtró
 
@@ -33,8 +33,10 @@ def cargar():
     from transformers.utils import logging as registro_transformers
     registro_transformers.set_verbosity_error()   # oculta avisos técnicos de la librería
     torch.manual_seed(SEMILLA)
+    torch.set_num_threads(HILOS)
     _tokenizador = AutoTokenizer.from_pretrained(MODELO)
     _modelo = AutoModelForCausalLM.from_pretrained(MODELO, dtype=getattr(torch, PRECISION)).to(DISPOSITIVO).eval()
+    generar("Eres un asistente.", "Hola", max_tokens=4)   # calentamiento: la primera consulta real no paga el arranque en frío
 
 
 def generar(instrucciones, mensaje, max_tokens=MAX_TOKENS):
@@ -44,7 +46,7 @@ def generar(instrucciones, mensaje, max_tokens=MAX_TOKENS):
         [{"role": "system", "content": instrucciones}, {"role": "user", "content": mensaje}],
         add_generation_prompt=True, return_tensors="pt").to(DISPOSITIVO)
     inicio = time.perf_counter()
-    with torch.no_grad():
+    with torch.inference_mode():
         salida = _modelo.generate(ids, max_new_tokens=max_tokens, do_sample=False, pad_token_id=_tokenizador.eos_token_id)
     texto = _tokenizador.decode(salida[0, ids.shape[1]:], skip_special_tokens=True).strip()
     return texto, round(time.perf_counter() - inicio, 1)

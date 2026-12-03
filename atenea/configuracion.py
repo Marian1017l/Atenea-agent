@@ -19,8 +19,12 @@ SEMILLA = 42
 # en bf16, unos 5 a 6 tokens/s, porque el procesador tiene instrucciones para bf16.
 # Medido con las 75 pruebas: la mediana por respuesta bajó de 20 s a 8 s; 74 de 75 veredictos quedaron
 # iguales y solo P05 perdió su cita [D02] (citas válidas: 6 → 5 de 9). Algunas frases cambian de redacción.
-# int8 era algo más rápido (8 tokens/s), pero no se evaluó con las baterías.
+# int8 dinámico se descartó: con el 1,5B tardó el doble y produjo respuestas sin sentido.
 PRECISION = "bfloat16"
+
+# Hilos de CPU. Con 3 preguntas reales: 4 hilos 34,0 s · 8 hilos 29,2 s · 12 hilos 26,6 s · 16 hilos 26,7 s,
+# siempre con respuestas idénticas. Más allá de 12 no mejora.
+HILOS = 12
 
 # Búsqueda en los documentos (M03)
 FRAGMENTOS_POR_RESPUESTA = 2   # k=2 subió la precisión de 0,704 a 0,889 sin perder cobertura

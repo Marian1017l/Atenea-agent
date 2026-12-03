@@ -32,7 +32,9 @@ from pydantic import ValidationError
 from . import conocimiento, modelo, seguridad
 from .configuracion import ABSTENCION, UMBRAL_SIMILITUD
 from .conocimiento import FRAGMENTOS, normalizar
-from .herramientas import ArgsCorreo, calcular, calcular_expresion, redactar_correo
+from .herramientas import ArgsCorreo, calcular, redactar_correo
+
+POSICION = {f["chunk_id"]: i for i, f in enumerate(FRAGMENTOS)}
 
 NUMEROS = {"uno": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6, "siete": 7, "ocho": 8,
            "nueve": 9, "diez": 10, "quince": 15, "veinte": 20, "treinta": 30}
@@ -117,7 +119,8 @@ def calcular_cuenta(estado):
 def consultar(estado):
     """RAG (M03): busca en documentos vigentes; sin evidencia se abstiene; con evidencia redacta el modelo."""
     pregunta = estado["mensaje"]
-    resultados = conocimiento.solo_confiables(conocimiento.buscar(pregunta))
+    documentos = conocimiento.recuperador.invoke(pregunta)   # recuperador de LangChain (M07) sobre la búsqueda híbrida (M03)
+    resultados = [(POSICION[d.metadata["id"]], d.metadata["puntaje"]) for d in documentos]
     similitud = conocimiento.similitud_maxima(pregunta)
     pasos = [paso("rag", "consultar_documento", f"fragmentos={[FRAGMENTOS[i]['chunk_id'] for i, _ in resultados]} sim={similitud:.3f}")]
     salida = {"herramientas": ["consultar_documento"], "fragmentos": [FRAGMENTOS[i]["doc_id"] for i, _ in resultados], "similitud": round(similitud, 3)}

@@ -68,7 +68,7 @@ El detalle, con intervalos de confianza y la separación entre pruebas de desarr
 - Si el mensaje empieza con un saludo («Buenas tardes, ¿cuántos días…?»), lo trata como saludo y no responde.
 - Con errores de ortografía se abstiene, porque la similitud queda bajo el umbral.
 - No resuelve cuotas ni sumas sin una expresión explícita.
-- En CPU, cada respuesta que usa el modelo tarda unos 8 segundos (hasta 22). Se usa precisión bf16: frente a fp32 bajó la mediana de 20 a 8 segundos, con los mismos veredictos en 74 de 75 pruebas (una respuesta perdió su cita).
+- En CPU, cada respuesta que usa el modelo tarda unos 7 segundos (hasta 21). Se usa precisión bf16 y 12 hilos: frente a fp32 la mediana bajó de 20 a unos 7 segundos, con los mismos veredictos en 74 de 75 pruebas (una respuesta perdió su cita).
 - Son 12 documentos ficticios y baterías pequeñas, con una sola ejecución.
 
 ## Estructura
@@ -94,7 +94,7 @@ resultados/              resultados de la evaluación y línea base de cada mód
 
 ## Cómo ejecutarlo
 
-Requiere Python 3.11 o superior. La primera vez descarga los modelos (unos 3 GB).
+Probado con Python 3.13 en Windows, solo con CPU. La primera vez descarga los modelos (unos 3,5 GB).
 
 ```bash
 pip install -r requirements.txt
