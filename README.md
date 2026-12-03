@@ -40,7 +40,7 @@ Cada pieza viene de un módulo del curso y de lo que se midió en él:
 
 | Módulo | Pieza | Decisión | Evidencia |
 |---|---|---|---|
-| 01 | Modelo | Local y con temperatura 0 | Las consultas pueden traer datos personales; en trámites importa que la respuesta sea estable |
+| 01 | Modelo | Local, temperatura 0, precisión bf16 | Las consultas pueden traer datos personales; en trámites importa que la respuesta sea estable; bf16 es 2,5 veces más rápido que fp32 en este equipo |
 | 02 y 03 | Comportamiento | Instrucciones V3.1: citar, abstenerse, aplicar el plazo vigente | Base de las respuestas con cita |
 | 03 | Conocimiento | Búsqueda híbrida (BM25 + embeddings), solo documentos vigentes, 2 fragmentos, umbral 0,40 | Con Qwen 1,5B el dato correcto pasó de 5 a 8 de 9 frente al 0,5B |
 | 04 | Ajuste fino | **No se usa** | El adaptador LoRA escribía más fácil, pero con menos fidelidad |
@@ -68,7 +68,7 @@ El detalle, con intervalos de confianza y la separación entre pruebas de desarr
 - Si el mensaje empieza con un saludo («Buenas tardes, ¿cuántos días…?»), lo trata como saludo y no responde.
 - Con errores de ortografía se abstiene, porque la similitud queda bajo el umbral.
 - No resuelve cuotas ni sumas sin una expresión explícita.
-- Es lento en CPU: unos 2 tokens por segundo, entre 10 y 55 segundos por respuesta.
+- En CPU, cada respuesta que usa el modelo tarda unos 8 segundos (hasta 22). Se usa precisión bf16: frente a fp32 bajó la mediana de 20 a 8 segundos, con los mismos veredictos en 74 de 75 pruebas (una respuesta perdió su cita).
 - Son 12 documentos ficticios y baterías pequeñas, con una sola ejecución.
 
 ## Estructura

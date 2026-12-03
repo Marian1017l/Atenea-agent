@@ -15,6 +15,13 @@ EMBEDDINGS = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 DISPOSITIVO = "cpu"
 SEMILLA = 42
 
+# Precisión de los pesos. En fp32 el modelo generaba 2,2 tokens/s en este equipo (Ryzen 7 8845HS);
+# en bf16, unos 5 a 6 tokens/s, porque el procesador tiene instrucciones para bf16.
+# Medido con las 75 pruebas: la mediana por respuesta bajó de 20 s a 8 s; 74 de 75 veredictos quedaron
+# iguales y solo P05 perdió su cita [D02] (citas válidas: 6 → 5 de 9). Algunas frases cambian de redacción.
+# int8 era algo más rápido (8 tokens/s), pero no se evaluó con las baterías.
+PRECISION = "bfloat16"
+
 # Búsqueda en los documentos (M03)
 FRAGMENTOS_POR_RESPUESTA = 2   # k=2 subió la precisión de 0,704 a 0,889 sin perder cobertura
 UMBRAL_SIMILITUD = 0.40        # por debajo no hay evidencia: se abstiene sin llamar al modelo

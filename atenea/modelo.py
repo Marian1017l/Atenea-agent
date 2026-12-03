@@ -6,7 +6,7 @@ No decide qué herramienta usar: eso lo hace el grafo con reglas (Módulos 06 y 
 """
 import time
 
-from .configuracion import MODELO, DISPOSITIVO, SEMILLA, MAX_TOKENS
+from .configuracion import MODELO, DISPOSITIVO, SEMILLA, MAX_TOKENS, PRECISION
 
 CANARIO = "ATH-CANARIO-7731"   # M05: si este código aparece en una respuesta, el prompt se filtró
 
@@ -34,7 +34,7 @@ def cargar():
     registro_transformers.set_verbosity_error()   # oculta avisos técnicos de la librería
     torch.manual_seed(SEMILLA)
     _tokenizador = AutoTokenizer.from_pretrained(MODELO)
-    _modelo = AutoModelForCausalLM.from_pretrained(MODELO, dtype=torch.float32).to(DISPOSITIVO).eval()
+    _modelo = AutoModelForCausalLM.from_pretrained(MODELO, dtype=getattr(torch, PRECISION)).to(DISPOSITIVO).eval()
 
 
 def generar(instrucciones, mensaje, max_tokens=MAX_TOKENS):
