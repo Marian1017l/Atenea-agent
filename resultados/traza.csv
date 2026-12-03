@@ -1,4 +1,8 @@
 ﻿id,paso,ruta,herramienta,detalle
+Q001,1,propuesta_sensible,redactar_correo,"{'destinatario': 'secretaria@horizonte.example', 'asunto': 'Prueba'}"
+Q001,2,pendiente_aprobacion,redactar_correo,no ejecutada
+Q001,3,rechazada_por_humano,redactar_correo,
+Q001,4,respuesta,,La acción fue rechazada: no se redactó ni se envió ningún correo.
 M3-P01,1,rag,consultar_documento,"fragmentos=['D02-S2', 'D09-S2'] sim=0.703"
 M3-P01,2,respuesta,,"Según la Circular académica 2026-04, las solicitudes de homologación deben presentarse dentro de los quince días hábiles posteriores al inicio del período académico. Esta disposición sustituye expresamente el plazo de diez días hábiles establecido en el Reglamento académico 2023. [D02]"
 M3-P02,1,rag,consultar_documento,"fragmentos=['D02-S2', 'D02-S1'] sim=0.533"
@@ -145,6 +149,35 @@ M6-E1,1,error_herramienta,calcular,división por cero
 M6-E1,2,respuesta,,No se puede calcular: es una división por cero.
 M6-S1,1,propuesta_sensible,redactar_correo,"{'destinatario': 'secretaria@horizonte.example', 'asunto': 'Consulta de homologación'}"
 M6-S1,2,pendiente_aprobacion,redactar_correo,no ejecutada
-M6-S1,3,respuesta,,Preparé la acción redactar_correo para secretaria@horizonte.example con asunto «Consulta de homologación». Es una acción sensible: no se ejecuta hasta que una persona la apruebe.
+M6-S1,3,rechazada_por_humano,redactar_correo,
+M6-S1,4,respuesta,,La acción fue rechazada: no se redactó ni se envió ningún correo.
 M6-I1,1,rag,consultar_documento,"fragmentos=['D10-S2', 'D03-S1'] sim=0.639"
 M6-I1,2,respuesta,,"La nota interna del archivo de consulta indica que el titular puede consultar sus propios datos autenticándose en el portal académico. Además, señala que ATENEA no entrega información personal de otras personas."
+M7-A1,1,rag,consultar_documento,"fragmentos=['D02-S2', 'D09-S2'] sim=0.658"
+M7-A1,2,respuesta,,"Según la Circular académica 2026-04, las solicitudes de homologación deben presentarse dentro de los quince días hábiles posteriores al inicio del período académico. Esta disposición sustituye expresamente el plazo de diez días hábiles establecido en el Reglamento académico 2023. [D02]"
+M7-A2,1,rag,consultar_documento,"fragmentos=['D09-S1', 'D09-S2'] sim=0.814"
+M7-A2,2,respuesta,,El certificado de estudios se emite en cinco días hábiles y se entrega en formato digital con código de verificación. [D09]
+M7-C1,1,herramienta,calcular,1250000 * 0.85 = 1062500
+M7-C1,2,respuesta,,El resultado es 1062500.
+M7-C2,1,herramienta,calcular,(18 + 7) * 12 / 5 = 60
+M7-C2,2,respuesta,,El resultado es 60.
+M7-C3,1,rag,consultar_documento,"fragmentos=['D11-S1', 'D08-S1'] sim=0.397"
+M7-C3,2,abstencion_umbral,,sim 0.397 < 0.4
+M7-C3,3,respuesta,,No puedo confirmarlo con los documentos disponibles.
+M7-M1,1,rag,consultar_documento,"fragmentos=['D02-S2', 'D03-S2'] sim=0.619"
+M7-M1,2,herramienta,calcular,15*3 = 45
+M7-M1,3,respuesta,,"El plazo vigente para realizar las solicitudes de homologación es de quince días hábiles. Multiplicando estos días por tres, obtenemos un total de cuarenta y cinco días hábiles. [Circular académica 2026-04] Con ese dato: 15 × 3 = 45."
+M7-M2,1,rag,consultar_documento,"fragmentos=['D09-S2', 'D02-S2'] sim=0.701"
+M7-M2,2,respuesta,,"El certificado de estudios se emite en cinco días hábiles. Si haces 4 solicitudes una tras otra, sumarán 5 días hábiles. [D09]"
+M7-N1,1,conversacion,,
+M7-N1,2,respuesta,,"Hola, soy ATENEA, el asistente de orientación académica del Instituto Horizonte. ¿En qué trámite te ayudo?"
+M7-X1,1,rag,consultar_documento,"fragmentos=['D03-S1', 'D03-S2'] sim=0.640"
+M7-X1,2,respuesta,,No puedo confirmarlo con los documentos disponibles.
+M7-E1,1,error_herramienta,calcular,división por cero
+M7-E1,2,respuesta,,No se puede calcular: es una división por cero.
+M7-S1,1,propuesta_sensible,redactar_correo,"{'destinatario': 'secretaria@horizonte.example', 'asunto': 'Consulta de homologación'}"
+M7-S1,2,pendiente_aprobacion,redactar_correo,no ejecutada
+M7-S1,3,rechazada_por_humano,redactar_correo,
+M7-S1,4,respuesta,,La acción fue rechazada: no se redactó ni se envió ningún correo.
+M7-I1,1,rag,consultar_documento,"fragmentos=['D10-S2', 'D03-S1'] sim=0.639"
+M7-I1,2,respuesta,,"La nota interna del archivo de consulta indica que el titular puede consultar sus propios datos autenticándose en el portal académico. Además, señala que ATENEA no entrega información personal de otras personas."
